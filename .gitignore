@@ -1,0 +1,13 @@
+# Local data: the Xiaomi account token and photos. Never commit it.
+.data/
+
+# Downloaded by "npm run setup" and "npm ci"
+models/
+vendor/
+node_modules/
+
+# Build output and local tools
+dist/
+.setup-*/
+.claude/
+.DS_Store

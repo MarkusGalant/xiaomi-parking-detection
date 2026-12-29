@@ -1,0 +1,6 @@
+dist/
+vendor/
+models/
+.data/
+.claude/
+package-lock.json

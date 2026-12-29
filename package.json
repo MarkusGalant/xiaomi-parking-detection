@@ -1,0 +1,47 @@
+{
+  "name": "xiaomi-parking-detection",
+  "version": "1.0.0",
+  "description": "Watches street parking through a Xiaomi camera and plays a sound while there is a free space",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node src/main.js",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "lint": "eslint . && npm run lint:shell",
+    "lint:fix": "eslint . --fix",
+    "lint:shell": "bash -n mac/build.sh && bash -n mac/compile.sh",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check && npm test",
+    "build": "mac/build.sh",
+    "build:dev": "mac/build.sh --dev",
+    "build:decoder": "mac/compile.sh mac/decode.swift vendor/decode",
+    "build:icon": "mkdir -p dist && swift mac/icon.swift dist/icon.png dist/menu-bar.png",
+    "build:horn": "node scripts/make-horn.js",
+    "open": "open 'dist/Xiaomi Parking Detection.app'",
+    "install:app": "open 'dist/Xiaomi Parking Detection.pkg'",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "onnxruntime-node": "^1.31.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  }
+}
